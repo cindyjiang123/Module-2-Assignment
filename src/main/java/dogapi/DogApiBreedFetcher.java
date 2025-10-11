@@ -25,7 +25,7 @@ public class DogApiBreedFetcher implements BreedFetcher {
      */
 
     @Override
-    public List<String> getSubBreeds(String breed) {
+    public List<String> getSubBreeds(String breed) throws BreedNotFoundException {
         String url = "https://dog.ceo/api/breed/" + breed + "/list";
         Request request = new Request.Builder()
                 .url(url)
@@ -47,7 +47,9 @@ public class DogApiBreedFetcher implements BreedFetcher {
             for (int i = 0; i < messageArray.length(); i++) {
                 breeds.add(messageArray.getString(i));
             }
-            return breeds;} catch (IOException e) {
-            throw new BreedNotFoundException(breed,e);}
+            return breeds;
+        } catch (IOException e) {
+            throw new BreedNotFoundException(breed,e);
+        }
     }
 }
