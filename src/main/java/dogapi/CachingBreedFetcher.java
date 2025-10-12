@@ -16,15 +16,11 @@ public class CachingBreedFetcher implements BreedFetcher {
     private final Map<String, List<String>> cache = new HashMap<>();
     public CachingBreedFetcher(BreedFetcher fetcher) {
     this.fetcher = fetcher;}
-
     @Override
     public List<String> getSubBreeds(String breed) throws BreedNotFoundException {
-        // Return cached result if available
-        if (cache.containsKey(breed)) {
-            return cache.get(breed);
-        }
+        if (cache.containsKey(breed)) {return cache.get(breed);}
         callsMade++;
-        List<String> result = fetcher.getSubBreeds(breed);
+        List<String> result = this.fetcher.getSubBreeds(breed);
         cache.put(breed, result);
         return result;
     }
