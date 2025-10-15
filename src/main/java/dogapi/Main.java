@@ -27,6 +27,6 @@ public class Main {
     public static int getNumberOfSubBreeds(String breed, BreedFetcher breedFetcher) {
         try{List<String> answer = breedFetcher.getSubBreeds(breed);
             return answer.size();}
-        catch(BreedFetcher.BreedNotFoundException e){return -1;}
+        catch(BreedFetcher.BreedNotFoundException e){return 0;}
     }
 }
